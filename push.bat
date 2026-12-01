@@ -17,9 +17,19 @@ git add -A
 
 echo [+] Committing...
 git commit -m "%msg%"
+if errorlevel 1 (
+    echo [!] Commit failed or nothing to commit.
+    pause
+    exit /b 1
+)
 
 echo [+] Pushing to GitHub...
-git push origin master
+git push origin main:master
+if errorlevel 1 (
+    echo [!] Push failed!
+    pause
+    exit /b 1
+)
 
 echo.
 echo ========================================
