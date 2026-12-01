@@ -24,7 +24,7 @@ if errorlevel 1 (
 )
 
 echo [+] Pushing to GitHub...
-git push origin main:master
+git push origin main
 if errorlevel 1 (
     echo [!] Push failed!
     pause
